@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Happy Birthday Bestie! | 12-Slide Interactive Romantic & Sweet Story</title>
+
+    <!-- Meta Tags for Social Sharing -->
+    <meta property="og:title" content="Happy Birthday Bestie Cantik! Ada Kejutan Spesial Untukmu 🎂🌸">
+    <meta property="og:description" content="Website cerita interaktif 12 halaman khusus sahabat perempuan: pohon harapan wordcloud, tiup lilin 3D, story perjalanan bertumbuh, kupon sahabat, dan buket bunga abadi!">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#FFDBDF">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Three.js (3D WebGL Engine) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- ========================================================
+         BACKGROUND SCATTERED FLOWERS (BUNGA-BUNGA KECIL PENUH DI BACKGROUND)
+         ======================================================== -->
+    <div id="bestie-bg-flower-scatter" class="bestie-bg-flower-scatter"></div>
+
+    <!-- ========================================================
+         PERSISTENT FALLING FLOWER LAYER (6 EXACT USER FLOWERS)
+         ======================================================== -->
+    <div id="bestie-flower-layer" class="bestie-flower-layer"></div>
+
+    <!-- ========================================================
+         TOP STORY STEPPER HEADER (12 SLIDES)
+         ======================================================== -->
+    <header class="bestie-header">
+        <div class="bestie-header-inner">
+            <div class="brand-badge">
+                <span>🌸</span>
+                <span>Bestie Story</span>
+            </div>
+
+            <!-- Stepper indicators for 12 Slides -->
+            <div class="bestie-stepper-row">
+                <div class="bestie-stepper-item active" data-step="1" onclick="goToSlide(1)" title="1. Detektor Ultah"></div>
+                <div class="bestie-stepper-item" data-step="2" onclick="goToSlide(2)" title="2. Selamat Ultah"></div>
+                <div class="bestie-stepper-item" data-step="3" onclick="goToSlide(3)" title="3. Surat Sahabat"></div>
+                <div class="bestie-stepper-item" data-step="4" onclick="goToSlide(4)" title="4. Tiup Lilin 3D"></div>
+                <div class="bestie-stepper-item" data-step="5" onclick="goToSlide(5)" title="5. Pohon Harapan"></div>
+                <div class="bestie-stepper-item" data-step="6" onclick="goToSlide(6)" title="6. Kisah Bertumbuh"></div>
+                <div class="bestie-stepper-item" data-step="7" onclick="goToSlide(7)" title="7. Galeri Foto"></div>
+                <div class="bestie-stepper-item" data-step="8" onclick="goToSlide(8)" title="8. Video Memori"></div>
+                <div class="bestie-stepper-item" data-step="9" onclick="goToSlide(9)" title="9. Love Meter"></div>
+                <div class="bestie-stepper-item" data-step="10" onclick="goToSlide(10)" title="10. Kupon Sahabat"></div>
+                <div class="bestie-stepper-item" data-step="11" onclick="goToSlide(11)" title="11. Buket Bunga"></div>
+                <div class="bestie-stepper-item" data-step="12" onclick="goToSlide(12)" title="12. Kado & Surat"></div>
+            </div>
+
+            <div class="header-right-tools">
+                <span id="bestie-step-counter" class="step-counter-badge">1 / 12</span>
+                <button id="btn-bestie-music" class="btn-header-music" title="Nyalakan / Matikan Musik">
+                    <span>🎵</span> <span>Musik: ON</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Smooth Progress Strip -->
+        <div class="bestie-progress-strip">
+            <div id="bestie-progress-fill" class="bestie-progress-fill"></div>
+        </div>
+    </header>
+
+    <!-- ========================================================
+         MAIN STORY VIEWPORT (12 FULL-SCREEN SLIDES - NO SCROLL)
+         ======================================================== -->
+    <main class="bestie-viewport">
+
+        <!-- ====================================================
+             SLIDE 1: INTERROGASI ULANG TAHUN LUCU
+             ==================================================== -->
+        <section id="bestie-slide-1" class="story-slide-screen active">
+            <div class="slide-inner-card">
+                <span class="slide-badge-pill">✨ CONFIDENTIAL BESTIE DETECTOR ✨</span>
+
+                <div class="s1-avatar-glow">🌸👑</div>
+
+                <h1 id="s1-question" class="slide-main-title">
+                    Hai kamu, beneran hari ini lagi ulang tahun ya? 👀✨
+                </h1>
+
+                <p id="s1-subtitle" class="slide-lead-text">
+                    Konfirmasi dulu dong, Pilih salah satu ya. Jangan lupa tap-tap layar ada banyak bunga dan cinta buatmu:
+                </p>
+
+                <div class="s1-buttons-group">
+                    <button id="s1-btn-1" class="btn-choice-yes">
+                        Iya bener banget! 🥳
+                    </button>
+                    <button id="s1-btn-2" class="btn-choice-yes">
+                        Iya dong kemarin! ✨
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             SLIDE 2: SAMBUTAN SELAMAT ULANG TAHUN
+             ==================================================== -->
+        <section id="bestie-slide-2" class="story-slide-screen">
+            <div class="slide-inner-card">
+                <span class="slide-badge-pill">✨ OFFICIAL BIRTHDAY OF MY FAVORITE HUMAN ✨</span>
+
+                <div style="font-size: 3.5rem; margin-bottom: 0.6rem;">🎂🥳</div>
+
+                <h2 class="slide-main-title">
+                    Happy Level Up,<br>
+                    <span class="highlight-berry js-name">Mb Qibtiii</span>!
+                    <span class="age-badge-circle">Level <span class="js-age">24</span> 👑</span>
+                </h2>
+
+                <p class="slide-lead-text">
+                    Hari ini semesta libur berputar sebentar demi merayakan ulang tahun manusia paling baik, paling cantik, dan paling berharga di hidupku!
+                </p>
+
+                <div class="slide2-quote-box">
+                    “Dunia boleh seramai ini, tapi sosok sepertimu cuma ada satu. Selamat bertambah usia best!” 💖
+                </div>
+
+                <div style="font-family: var(--font-heading); font-size: 0.92rem; font-weight: 700; color: var(--berry-dark); margin: 0.8rem 0 1.2rem;">
+                    Persahabatan manis kita: <strong class="js-duration">10 Tahun Bersama</strong> dengan <span class="js-sender-nick">Mb Qibti</span> 👭🌸
+                </div>
+
+                <div class="story-nav-buttons-row" style="justify-content: center;">
+                    <button class="btn-primary-bestie" onclick="goToSlide(3)">
+                        <span>Buka Surat dari Sahabatmu 💌 ➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             SLIDE 3: SURAT TULUS DARI SEORANG SAHABAT
+             ==================================================== -->
+        <section id="bestie-slide-3" class="story-slide-screen">
+            <div class="slide-inner-card">
+                <span class="slide-badge-pill">BAB 3 DARI 12 • DARI HATI SEORANG SAHABAT 💌</span>
+
+                <h2 class="slide-main-title">Sepucuk Surat Buat Kamu 🕊️</h2>
+                <p class="slide-lead-text" style="margin-bottom: 0.8rem;">
+                    Kadang kita terlalu sibuk menjalani hari sampai lupa bilang betapa bersyukurnya aku punya sahabat sepertimu:
+                </p>
+
+                <div class="heartfelt-letter-card">
+                    <div class="letter-decor-tape"></div>
+                    <p class="letter-para">
+                        Terima kasih sudah selalu ada di setiap fase hidupku. Dari jaman kita masih konyol, tertawa untuk hal-hal gak penting, makan seblak bareng sambil curhat nangis-nangis, sampai sekarang kita sama-sama belajar jadi wanita dewasa.
+                    </p>
+                    <p class="letter-para">
+                        Terima kasih sudah tidak pernah menghakimi kekuranganku, selalu menjadi telinga ternyaman saat duniaku sedang berisik, dan selalu mengingatkan aku untuk tetap kuat.
+                    </p>
+                    <p class="letter-para">
+                        Di hari ulang tahunmu ini, aku cuma mau kamu tahu: kamu adalah anugerah terindah yang Tuhan kirim ke lingkaran hidupku. Love uu so much  much mba ❤️ 
+                    </p>
+                     <p class="letter-para">
+                        Selamat bertambah usia mba, semoga segala sesuatu bertambah baik, yang belum tercapai segera tercapai dan apapun yang ada didepan, semoga semua selalu buat kamu bahagia. Semoga harimu selaluu ringan ❤️ 
+                    </p>
+                    <div class="letter-signature-row">
+                        — Dari <span class="js-sender-nick">Nuyy</span>, sahabat yang paling menyayangimu ✨
+                    </div>
+                </div>
+
+                <div class="story-nav-buttons-row">
+                    <button class="btn-secondary-bestie" onclick="goToSlide(2)">
+                        <span>⬅️ Sambutan</span>
+                    </button>
+                    <button class="btn-primary-bestie" onclick="goToSlide(4)">
+                        <span>Tiup Lilin Bareng Aku 🎂 ➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             SLIDE 4: 3D CAKE & RITUAL TIUP LILIN
+             ==================================================== -->
+        <section id="bestie-slide-4" class="story-slide-screen">
+            <div class="slide-inner-card">
+                <span class="slide-badge-pill">BAB 4 DARI 12 • TIUP LILIN VIRTUAL 🎂</span>
+
+                <h2 class="slide-main-title">Make a Wish &amp; Tiup Lilin 🕯️</h2>
+                <p class="slide-lead-text" style="margin-bottom: 0.5rem;">
+                    Drag kue ke kiri/kanan untuk putar 360°. Pejamkan mata, buat harapan terbaikmu, lalu tekan tombol tiup:
+                </p>
+
+                <div class="cake-instructions-badge">
+                    🕯️ Lilin Menyala! Drag untuk putar 360° &amp; Klik tombol tiup
+                </div>
+
+                <!-- 3D Three.js Cake Viewport -->
+                <div id="bestie-cake-viewport" class="bestie-cake-viewport"></div>
+
+                <div>
+                    <button id="btn-bestie-blow" class="btn-primary-bestie">
+                        <span>🕯️ Tiup Lilin Sekarang!</span>
+                    </button>
+                </div>
+
+                <div id="bestie-cake-wish-box" class="cake-wish-reveal">
+                    ✨ <strong>Doamu telah meluncur ke langit!</strong> Semoga semua impianmu terkabul satu per satu ya bidadari baik hati! 🕊️🌸
+                </div>
+
+                <div class="story-nav-buttons-row">
+                    <button class="btn-secondary-bestie" onclick="goToSlide(3)">
+                        <span>⬅️ Surat Sahabat</span>
+                    </button>
+                    <button class="btn-primary-bestie" onclick="goToSlide(5)">
+                        <span>Tuliskan Harapanmu ✍️ ➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             SLIDE 5: HARAPAN USER & INTERACTIVE WORDCLOUD
+             ==================================================== -->
+        <section id="bestie-slide-5" class="story-slide-screen">
+            <div class="slide-inner-card">
+                <span class="slide-badge-pill">BAB 5 DARI 12 • POHON HARAPAN ✍️</span>
+
+                <h2 class="slide-main-title">Tuliskan Harapan Terbesarmu 🌟</h2>
+                <p class="slide-lead-text" style="margin-bottom: 1rem;">
+                    Ketik harapan atau impianmu di usia yang baru ini. Kata-katamu akan diterbangkan membentuk Wordcloud impian yang indah:
+                </p>
+
+                <!-- Input Card Form -->
+                <div id="wish-input-card" class="wish-input-card">
+                    <textarea id="user-wish-input" class="wish-textarea" placeholder="Contoh: Sehat selalu, karir makin bersinar, banyak rezeki, bahagia terus, liburan bareng bestie..."></textarea>
+                    <div class="wish-btn-row">
+                        <button id="btn-submit-wish" class="btn-primary-bestie" style="flex: 1;">
+                            <span>✨ Terbangkan &amp; Bentuk Wordcloud</span>
+                        </button>
+                        <button id="btn-skip-wish" class="btn-secondary-bestie">
+                            <span>Lewati / Skip Dulu ⏩</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Wordcloud Display Stage (Revealed on Submit) -->
+                <div id="wordcloud-stage" class="wordcloud-stage">
+                    <div class="wordcloud-banner">
+                        🌟 Kata-kata impianmu melayang bebas di langit semesta! Ketuk kata-kata untuk melihatnya berpendar:
+                    </div>
+                    <div id="wordcloud-display"></div>
+                </div>
+
+                <div id="wish-post-nav" class="story-nav-buttons-row">
+                    <button class="btn-secondary-bestie" onclick="goToSlide(4)">
+                        <span>⬅️ Tiup Lilin</span>
+                    </button>
+                    <button class="btn-primary-bestie" onclick="goToSlide(6)">
+                        <span>Kisah Perjalananmu 📖 ➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             SLIDE 6: MOVING FRAME STORY (DILENGKAPI FOTO + TULISAN KETERANGAN)
+             ==================================================== -->
+        <section id="bestie-slide-6" class="story-slide-screen">
+            <div class="slide-inner-card">
+                <span class="slide-badge-pill">BAB 6 DARI 12 • JEJAK PERJALANANMU 📖</span>
+
+                <h2 class="slide-main-title">Kamu yang Tumbuh Begitu Hebat 🌸</h2>
+                <p class="slide-lead-text" style="margin-bottom: 0.6rem;">
+                    Kilas balik perjalananmu hingga menjadi wanita yang begitu luar biasa hari ini:
+                </p>
+
+                <!-- 4 Story Frames with Photo & Captions directly in HTML -->
+                <div id="story-frame-viewport" class="story-frame-viewport">
+                    <!-- Frame 1 -->
+                    <div id="story-frame-0" class="story-frame-card active">
+                        <div class="frame-photo-box">
+                            <img src="assets/photos/story1.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80';" alt="Langkah Awal" loading="lazy">
+                        </div>
+                        <div class="frame-tag-badge">BAB 1: LANGKAH AWAL 🌱</div>
+                        <h3 class="frame-title">Gadis Ceria Penuh Tawa</h3>
+                        <p class="frame-text">
+                            Mengingat kembali saat pertama kita kenal. Kamu yang selalu ceria, penuh mimpi sederhana, dan tawa polosmu yang selalu bisa mencairkan suasana di mana pun kita berada.
+                        </p>
+                    </div>
+
+                    <!-- Frame 2 -->
+                    <div id="story-frame-1" class="story-frame-card">
+                        <div class="frame-photo-box">
+                            <img src="assets/photos/story2.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80';" alt="Titik Terberat" loading="lazy">
+                        </div>
+                        <div class="frame-tag-badge">BAB 2: TITIK TERBERAT 🌧️</div>
+                        <h3 class="frame-title">Melewati Badai yang Sunyi</h3>
+                        <p class="frame-text">
+                            Ada hari-hari di mana dunia terasa begitu berat padamu. Kamu yang pernah menangis diam-diam, lelah dengan ekspektasi, tapi esok paginya kamu tetap memilih tersenyum dan bangkit lagi.
+                        </p>
+                    </div>
+
+                    <!-- Frame 3 -->
+                    <div id="story-frame-2" class="story-frame-card">
+                        <div class="frame-photo-box">
+                            <img src="assets/photos/story3.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80';" alt="Proses Mekar" loading="lazy">
+                        </div>
+                        <div class="frame-tag-badge">BAB 3: PROSES MEKAR 🌷</div>
+                        <h3 class="frame-title">Belajar Mencintai Dirimu</h3>
+                        <p class="frame-text">
+                            Perlahan kamu belajar melepaskan hal-hal yang menyakitkan. Kamu mulai mengenal nilaimu, memeluk kekuranganmu, dan menjadi versi terbaik yang jauh lebih tenang dan anggun.
+                        </p>
+                    </div>
+
+                    <!-- Frame 4 -->
+                    <div id="story-frame-3" class="story-frame-card">
+                        <div class="frame-photo-box">
+                            <img src="assets/photos/story4.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80';" alt="Bangga Banget" loading="lazy">
+                        </div>
+                        <div class="frame-tag-badge">BAB 4: HARI INI &amp; SETERUSNYA 👑</div>
+                        <h3 class="frame-title">Bangga Banget Punya Sahabat Sepertimu!</h3>
+                        <p class="frame-text">
+                            Lihatlah dirimu hari ini di cermin. Kamu jauh lebih kuat, lebih mandiri, dan lebih bersinar dari yang pernah kamu duga. Tetaplah melangkah, aku akan selalu ada di sampingmu!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Story Carousel Navigation Controls -->
+                <div class="story-frame-controls-row">
+                    <button id="btn-prev-story-frame" class="btn-secondary-bestie" style="padding: 0.5rem 1rem;">
+                        <span>◀️ Bab Lalu</span>
+                    </button>
+
+                    <div id="story-frame-dots" class="story-frame-dots">
+                        <button class="story-frame-dot active" onclick="switchStoryFrame(0)"></button>
+                        <button class="story-frame-dot" onclick="switchStoryFrame(1)"></button>
+                        <button class="story-frame-dot" onclick="switchStoryFrame(2)"></button>
+                        <button class="story-frame-dot" onclick="switchStoryFrame(3)"></button>
+                    </div>
+
+                    <button id="btn-next-story-frame" class="btn-secondary-bestie" style="padding: 0.5rem 1rem;">
+                        <span>Bab Berikut ▶️</span>
+                    </button>
+                </div>
+
+                <div class="story-nav-buttons-row">
+                    <button class="btn-secondary-bestie" onclick="goToSlide(5)">
+                        <span>⬅️ Pohon Harapan</span>
+                    </button>
+                    <button class="btn-primary-bestie" onclick="goToSlide(7)">
+                        <span>Buka Galeri Memori 📸 ➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             SLIDE 7: GALERI FOTO ESTETIK (BANYAK FOTO TANPA KETERANGAN DI GRID)
+             Bisa diklik untuk dilihat satu per satu di Lightbox Modal
+             ==================================================== -->
+        <section id="bestie-slide-7" class="story-slide-screen">
+            <div class="slide-inner-card">
+                <span class="slide-badge-pill">BAB 7 DARI 12 • FOTO MEMORI 📸</span>
+
+                <h2 class="slide-main-title">Galeri Foto Estetik Kita 🎞️</h2>
+                <p class="slide-lead-text" style="margin-bottom: 0.8rem;">
+                    Kumpulan momen berharga kita. Ketuk foto mana saja untuk memperbesar dan melihat satu per satu:
+                </p>
+
+                <!-- Grid 8 Aesthetic Photos without text descriptions on the card -->
+                <div class="bestie-clean-photos-grid">
+                    <div class="clean-photo-item" onclick="openBestieLightbox(0)">
+                        <img src="assets/photos/foto1.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80';" alt="Foto 1" loading="lazy">
+                        <span class="clean-photo-zoom-icon">🔍 Buka</span>
+                    </div>
+                    <div class="clean-photo-item" onclick="openBestieLightbox(1)">
+                        <img src="assets/photos/foto2.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80';" alt="Foto 2" loading="lazy">
+                        <span class="clean-photo-zoom-icon">🔍 Buka</span>
+                    </div>
+                    <div class="clean-photo-item" onclick="openBestieLightbox(2)">
+                        <img src="assets/photos/foto3.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80';" alt="Foto 3" loading="lazy">
+                        <span class="clean-photo-zoom-icon">🔍 Buka</span>
+                    </div>
+                    <div class="clean-photo-item" onclick="openBestieLightbox(3)">
+                        <img src="assets/photos/foto4.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80';" alt="Foto 4" loading="lazy">
+                        <span class="clean-photo-zoom-icon">🔍 Buka</span>
+                    </div>
+                    <div class="clean-photo-item" onclick="openBestieLightbox(4)">
+                        <img src="assets/photos/foto5.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=700&q=80';" alt="Foto 5" loading="lazy">
+                        <span class="clean-photo-zoom-icon">🔍 Buka</span>
+                    </div>
+                    <div class="clean-photo-item" onclick="openBestieLightbox(5)">
+                        <img src="assets/photos/foto6.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80';" alt="Foto 6" loading="lazy">
+                        <span class="clean-photo-zoom-icon">🔍 Buka</span>
+                    </div>
+                    <div class="clean-photo-item" onclick="openBestieLightbox(6)">
+                        <img src="assets/photos/foto7.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=700&q=80';" alt="Foto 7" loading="lazy">
+                        <span class="clean-photo-zoom-icon">🔍 Buka</span>
+                    </div>
+                    <div class="clean-photo-item" onclick="openBestieLightbox(7)">
+                        <img src="assets/photos/foto8.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80';" alt="Foto 8" loading="lazy">
+                        <span class="clean-photo-zoom-icon">🔍 Buka</span>
+                    </div>
+                </div>
+
+                <div class="story-nav-buttons-row">
+                    <button class="btn-secondary-bestie" onclick="goToSlide(6)">
+                        <span>⬅️ Kisah Perjalanan</span>
+                    </button>
+                    <button class="btn-primary-bestie" onclick="goToSlide(8)">
+                        <span>Tonton Video Spesial 🎬 ➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             SLIDE 8: VIDEO KENANGAN SAHABAT
+             ==================================================== -->
+        <section id="bestie-slide-8" class="story-slide-screen">
+            <div class="slide-inner-card">
+                <span class="slide-badge-pill">LAGU KHUSUS UNTUKMU🎬</span>
+
+                <h2 class="slide-main-title">Boleh minta waktunya untuk putar video ini? 🎥</h2>
+                <p class="slide-lead-text" style="margin-bottom: 0.8rem;">
+                    Klik dan kamu akan diarahkan ke YouTube
+                </p>
+
+                <!-- ========================================================
+                     CONTOH LINK VIDEO: (Bisa diganti link YouTube / embed apa saja)
+                     Tinggal ubah URL pada atribut src di bawah ini:
+                     ======================================================== -->
+                <div class="bestie-video-box">
+                    <!-- CONTOH LINK VIDEO YOUTUBE:
+                         Format: https://www.youtube.com/embed/KODE_VIDEO
+                         Tinggal ganti kode video 'DaILQ2Eswcc' di bawah ini: -->
+                    <iframe id="bestie-video-iframe" src="https://www.youtube.com/embed/DaILQ2Eswcc" title="Lagu Spesial untuk orang Spesial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+
+                <p style="font-family: var(--font-serif); font-style: italic; font-size: 0.95rem; color: var(--berry-dark); margin: 0.6rem 0 1.2rem;">
+                    “Sahabat terbaik adalah mereka yang bisa membuatmu tertawa saat kamu bahkan tidak ingin tersenyum.” ✨
+                </p>
+
+                <div class="story-nav-buttons-row">
+                    <button class="btn-secondary-bestie" onclick="goToSlide(7)">
+                        <span>⬅️ Galeri Foto</span>
+                    </button>
+                    <button class="btn-primary-bestie" onclick="goToSlide(9)">
+                        <span>Cek Kadar Sayang Sahabat 📈 ➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             SLIDE 9: BESTIE LOVE METER (KALKULATOR SAYANG)
+             ==================================================== -->
+        <section id="bestie-slide-9" class="story-slide-screen">
+            <div class="slide-inner-card">
+                <span class="slide-badge-pill">BAB 9 DARI 12 • BESTIE LOVE METER 📈</span>
+
+                <h2 class="slide-main-title">Kalkulator Sayang Sahabat 💘</h2>
+                <p class="slide-lead-text" style="margin-bottom: 0.8rem;">
+                    Banyak yang nanya seberapa sayang sih aku ke kamu? Ketuk tombol di bawah berkali-kali untuk mengukurnya:
+                </p>
+
+                <div class="love-meter-card">
+                    <div id="love-meter-heart" class="love-heart-graphic">💖</div>
+                    <div id="love-meter-display" class="love-meter-display">0%</div>
+
+                    <div class="love-progress-track">
+                        <div id="love-meter-fill" class="love-progress-fill"></div>
+                    </div>
+
+                    <button id="btn-boost-love-meter" class="btn-boost-love">
+                        <span>👆 Tambah Rasa Sayang!</span>
+                    </button>
+
+                    <div id="love-meter-status-msg" class="love-meter-overflow-msg"></div>
+                </div>
+
+                <div class="story-nav-buttons-row">
+                    <button class="btn-secondary-bestie" onclick="goToSlide(8)">
+                        <span>⬅️ Video Memori</span>
+                    </button>
+                    <button class="btn-primary-bestie" onclick="goToSlide(10)">
+                        <span>Klaim Kupon Sahabat 🎫 ➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             SLIDE 10: BUKU KUPON SAHABAT RESMI (6 DUMMY KUPON LENGKAP & KREATIF)
+             ==================================================== -->
+        <section id="bestie-slide-10" class="story-slide-screen">
+            <div class="slide-inner-card">
+                <span class="slide-badge-pill">BAB 10 DARI 12 • KUPON SAHABAT RESMI 🎫</span>
+
+                <h2 class="slide-main-title">Buku Kupon Persahabatan ✨</h2>
+                <p class="slide-lead-text" style="margin-bottom: 0.8rem;">
+                    Ketuk kupon di bawah ini untuk mengklaimnya! Berlaku seumur hidup tanpa masa kedaluwarsa:
+                </p>
+
+                <!-- 6 Complete Dummy Friendship Coupons -->
+                <div id="bestie-coupons-grid" class="bestie-coupons-grid">
+                    <!-- Kupon 1 -->
+                    <div class="coupon-item-card" onclick="claimCoupon(this)">
+                        <div class="coupon-icon-box">☕</div>
+                        <div class="coupon-badge-top">KUPON RESMI SEUMUR HIDUP</div>
+                        <h4 class="coupon-title">Kupon Traktir Kopi &amp; Jajan Favorit</h4>
+                        <p class="coupon-desc">Bisa ditukar kapan saja saat kamu lagi BM jajan, lapar tengah malam, atau butuh kafein. 100% aku yang bayar!</p>
+                        <div class="coupon-action-hint">👉 Ketuk kartu ini untuk klaim</div>
+                        <div class="coupon-stamp-tag">TERKLAIM ✨</div>
+                    </div>
+
+                    <!-- Kupon 2 -->
+                    <div class="coupon-item-card" onclick="claimCoupon(this)">
+                        <div class="coupon-icon-box">🗣️</div>
+                        <div class="coupon-badge-top">KUPON RESMI SEUMUR HIDUP</div>
+                        <h4 class="coupon-title">Kupon Curhat &amp; Deep Talk 24 Jam</h4>
+                        <p class="coupon-desc">Bebas telepon atau chat jam berapa pun tanpa takut ganggu. Telinga dan pundakku selalu siap dengerin unek-unekmu.</p>
+                        <div class="coupon-action-hint">👉 Ketuk kartu ini untuk klaim</div>
+                        <div class="coupon-stamp-tag">TERKLAIM ✨</div>
+                    </div>
+
+                    <!-- Kupon 3 -->
+                    <div class="coupon-item-card" onclick="claimCoupon(this)">
+                        <div class="coupon-icon-box">🫂</div>
+                        <div class="coupon-badge-top">KUPON RESMI SEUMUR HIDUP</div>
+                        <h4 class="coupon-title">Kupon Peluk Hangat &amp; Anti-Overthinking</h4>
+                        <p class="coupon-desc">Klaim saat harimu berat. Peluk erat gratis, dengerin nangis tanpa dihakimi, plus afirmasi bahwa kamu berharga.</p>
+                        <div class="coupon-action-hint">👉 Ketuk kartu ini untuk klaim</div>
+                        <div class="coupon-stamp-tag">TERKLAIM ✨</div>
+                    </div>
+
+                    <!-- Kupon 4 -->
+                    <div class="coupon-item-card" onclick="claimCoupon(this)">
+                        <div class="coupon-icon-box">🎬</div>
+                        <div class="coupon-badge-top">KUPON RESMI SEUMUR HIDUP</div>
+                        <h4 class="coupon-title">Kupon Bebas Pilih Tempat Hangout</h4>
+                        <p class="coupon-desc">Kamu yang berhak tentukan kafe mana, bioskop mana, atau destinasi liburan tanpa ada protes sama sekali!</p>
+                        <div class="coupon-action-hint">👉 Ketuk kartu ini untuk klaim</div>
+                        <div class="coupon-stamp-tag">TERKLAIM ✨</div>
+                    </div>
+
+                    <!-- Kupon 5 -->
+                    <div class="coupon-item-card" onclick="claimCoupon(this)">
+                        <div class="coupon-icon-box">🍕</div>
+                        <div class="coupon-badge-top">KUPON RESMI SEUMUR HIDUP</div>
+                        <h4 class="coupon-title">Kupon Teman Mukbang Tanpa Takut Gendut</h4>
+                        <p class="coupon-desc">Teman makan seblak, mie pedas, atau martabak tengah malam tanpa rasa bersalah. Diet mulai besok!</p>
+                        <div class="coupon-action-hint">👉 Ketuk kartu ini untuk klaim</div>
+                        <div class="coupon-stamp-tag">TERKLAIM ✨</div>
+                    </div>
+
+                    <!-- Kupon 6 -->
+                    <div class="coupon-item-card" onclick="claimCoupon(this)">
+                        <div class="coupon-icon-box">👑</div>
+                        <div class="coupon-badge-top">KUPON RESMI SEUMUR HIDUP</div>
+                        <h4 class="coupon-title">Kupon Ratu Sehari (Bebas Minta Foto)</h4>
+                        <p class="coupon-desc">Seharian penuh kamu jadi ratu! Boleh minta tolong difotoin 100 angle berbeda sampai dapet foto paling estetik.</p>
+                        <div class="coupon-action-hint">👉 Ketuk kartu ini untuk klaim</div>
+                        <div class="coupon-stamp-tag">TERKLAIM ✨</div>
+                    </div>
+                </div>
+
+                <div class="story-nav-buttons-row">
+                    <button class="btn-secondary-bestie" onclick="goToSlide(9)">
+                        <span>⬅️ Love Meter</span>
+                    </button>
+                    <button class="btn-primary-bestie" onclick="goToSlide(11)">
+                        <span>Terima Buket Bunga 💐 ➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             SLIDE 11: SEBUKET DOA & PELUK HANGAT
+             ==================================================== -->
+        <section id="bestie-slide-11" class="story-slide-screen">
+            <div class="slide-inner-card">
+                <span class="slide-badge-pill">BAB 11 DARI 12 • BUKET DOA ABADI 💐</span>
+
+                <h2 class="slide-main-title">Sebuket Doa &amp; Peluk Hangat 🌸</h2>
+                <p class="slide-lead-text" style="margin-bottom: 0.8rem;">
+                    Bunga-bunga abadi pilihan ini dipersembahkan khusus untuk mewarnai hari bahagiamu:
+                </p>
+
+                <div class="bouquet-visual-card">
+                    <div class="flower-bouquet-graphic">💐</div>
+                    <span class="flower-ribbon-tag">SPECIAL BLOSSOM BOUQUET FOR BESTIE</span>
+
+                    <p class="flower-romantic-text">
+                        Kuberikan buket bunga abadi ini untukmu. Seperti kelopak bunga yang selalu mekar harum, semoga hari-harimu selalu dikelilingi kebahagiaan, dijauhkan dari hal-hal yang bikin sedih, dan selalu dicintai oleh orang-orang di sekitarmu.
+                    </p>
+
+                    <p class="flower-quote-author">
+                        “A sweet friendship refreshes the soul.” — Amsal 27:9 💖
+                    </p>
+
+                    <button id="btn-rain-bouquet" class="btn-primary-bestie" style="margin-top: 1.2rem;">
+                        <span>💖 Tabur Ribuan Bunga &amp; Peluk Hangat</span>
+                    </button>
+                </div>
+
+                <div class="story-nav-buttons-row">
+                    <button class="btn-secondary-bestie" onclick="goToSlide(10)">
+                        <span>⬅️ Kupon Sahabat</span>
+                    </button>
+                    <button class="btn-primary-bestie" onclick="goToSlide(12)">
+                        <span>Buka Kado Utama &amp; Surat 🎁 ➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             SLIDE 12: KADO SPESIAL & SURAT DARI HATIKU + WHATSAPP
+             ==================================================== -->
+        <section id="bestie-slide-12" class="story-slide-screen">
+            <div class="slide-inner-card">
+                <span class="slide-badge-pill">BAB 12 DARI 12 • KADO &amp; SURAT PENUTUP 🎁</span>
+
+                <h2 class="slide-main-title">Kado Spesial &amp; Surat Dari Hatiku 💌</h2>
+                <p class="slide-lead-text" style="margin-bottom: 0.8rem;">
+                    Ada kado kejutan yang tersimpan di dalam kotak ini untukmu:
+                </p>
+
+                <div class="gift-interactive-wrapper">
+                    <div id="bestie-gift-box" class="gift-box-stage" title="Ketuk kotak kado ini untuk membukanya!">
+                        🎁
+                    </div>
+                    <p id="bestie-gift-hint" style="color: var(--rose-primary); font-weight: 700; font-size: 0.92rem; margin-top: 0.5rem;">
+                        (Ketuk kotak kado di atas untuk membukanya ✨)
+                    </p>
+
+                    <!-- Revealed Content After Tap -->
+                    <div id="bestie-gift-revealed" class="gift-revealed-card">
+                        <div class="gift-voucher-box">
+                            <span class="gift-voucher-badge">VOUCHER SAHABAT SPESIAL 🎫</span>
+                            <h3 class="gift-voucher-title">Tiket Hangout Bareng &amp; Kado Rahasia 🎁✨</h3>
+                            <p class="gift-voucher-desc">
+                                Voucher ini resmi berlaku untuk kita berdua refreshing santai! Ditambah paket kado fisik yang sudah kukirimkan khusus ke alamatmu 📦🌸
+                            </p>
+                        </div>
+
+                        <!-- Closing Emotional Letter -->
+                        <div class="gift-closing-letter">
+                            <strong style="color: var(--berry-dark); display: block; margin-bottom: 0.4rem;">
+                                Surat Spesial dari <span class="js-sender-nick">Dinda</span>:
+                            </strong>
+                            <p id="closing-letter-text">
+                                Selamat ulang tahun sekali lagi ya sahabatku tersayang. Terima kasih sudah bertahan sampai sejauh ini, terima kasih sudah menjadi manusia yang luar biasa baik. Ingat selalu, kamu berharga dan kamu sangat disayangi. I love you so much, Bestie! ❤️
+                            </p>
+                        </div>
+
+                        <!-- Direct WhatsApp Thank You Button -->
+                        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center;">
+                            <a id="btn-wa-reply" href="#" target="_blank" class="btn-whatsapp-bestie">
+                                <span>💬 Balas WhatsApp ke <span class="js-sender-nick">Sahabat</span></span>
+                            </a>
+                            <button class="btn-secondary-bestie" onclick="goToSlide(1)">
+                                <span>🔄 Ulangi Cerita Dari Awal</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-nav-buttons-row">
+                    <button class="btn-secondary-bestie" onclick="goToSlide(11)">
+                        <span>⬅️ Buket Bunga</span>
+                    </button>
+                    <button class="btn-primary-bestie" onclick="goToSlide(1)">
+                        <span>Kembali ke Awal 🚀</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================
+         PHOTO LIGHTBOX MODAL (SLIDE 7)
+         ======================================================== -->
+    <div id="bestie-lightbox-modal" class="bestie-lightbox-modal" onclick="closeBestieLightbox()">
+        <div class="bestie-lightbox-inner" onclick="event.stopPropagation()">
+            <button class="lightbox-close-btn" onclick="closeBestieLightbox()">&times;</button>
+            <div class="lightbox-img-box">
+                <img id="lightbox-img" src="" alt="Memory Zoom">
+            </div>
+            <span id="lightbox-date" class="polaroid-date"></span>
+            <h3 id="lightbox-title" style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--text-main); margin: 0.3rem 0;"></h3>
+            <p id="lightbox-desc" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;"></p>
+
+            <div class="lightbox-nav-row">
+                <button class="btn-secondary-bestie" onclick="prevLightbox()" style="padding: 0.4rem 1rem;">
+                    <span>◀️ Sebelumnya</span>
+                </button>
+                <button class="btn-secondary-bestie" onclick="nextLightbox()" style="padding: 0.4rem 1rem;">
+                    <span>Berikutnya ▶️</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts in proper dependency order -->
+    <script src="js/config.js"></script>
+    <script src="js/flower-assets.js"></script>
+    <script src="js/sound-engine.js"></script>
+    <script src="js/flower-engine.js"></script>
+    <script src="js/three-cake.js"></script>
+    <script src="js/wordcloud.js"></script>
+    <script src="js/bestie-app.js"></script>
+</body>
+</html>

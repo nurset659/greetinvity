@@ -1,0 +1,27 @@
+====================================================================
+FOLDER PENYIMPANAN FOTO UCAPAN ULANG TAHUN (BIRTHDAY BESTIE STORY)
+====================================================================
+
+Taruh foto-foto Anda di dalam folder ini:
+c:\Users\LENOVO\Downloads\DOWNLOAD DOC NUK\birthday-bestie-story\assets\photos\
+
+Nama file yang disarankan agar mudah digunakan:
+
+1. Foto untuk Bab 6 (Kisah Perjalanan Bertumbuh):
+   - story1.jpg  -> Foto Bab 1 (Langkah Awal)
+   - story2.jpg  -> Foto Bab 2 (Titik Terberat)
+   - story3.jpg  -> Foto Bab 3 (Proses Mekar)
+   - story4.jpg  -> Foto Bab 4 (Hari Ini & Seterusnya)
+
+2. Foto untuk Bab 7 (Galeri 8 Foto Memori):
+   - foto1.jpg   -> Foto Memori 1
+   - foto2.jpg   -> Foto Memori 2
+   - foto3.jpg   -> Foto Memori 3
+   - foto4.jpg   -> Foto Memori 4
+   - foto5.jpg   -> Foto Memori 5
+   - foto6.jpg   -> Foto Memori 6
+   - foto7.jpg   -> Foto Memori 7
+   - foto8.jpg   -> Foto Memori 8
+
+Format foto yang didukung: .jpg, .jpeg, .png, .webp
+====================================================================
